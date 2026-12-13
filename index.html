@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettle and Crumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: poster-scale type on pale sage, cobalt and butter yellow, menu set like a till receipt. */
+:root{--bg:#f2f4ee;--ink:#14201c;--muted:#56635d;--accent:#2433d6;--on-accent:#fff;--sun:#ffd84a;--line:#cfd6cc;--card:#fff;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--ink:#eaf0ea;--muted:#9aa8a1;--accent:#97a2ff;--on-accent:#0f1714;--line:#273630;--card:#16221d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--ink:#eaf0ea;--muted:#9aa8a1;--accent:#97a2ff;--on-accent:#0f1714;--line:#273630;--card:#16221d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.logo{font:800 22px/1 var(--display);letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.top nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--accent)}
+</style>
+<header class="wrap top">
+  <a class="logo" href="#top">Kettle<span>&amp;</span>Crumb</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
+</header>
+
+<style>
+.hero{padding:28px 0 56px}
+.hero h1{font-weight:800;font-size:clamp(3.4rem,13vw,9.5rem);line-height:.88;letter-spacing:-.045em;font-stretch:75%}
+.hero h1 em{font-style:normal;background:var(--sun);color:#14201c;padding:0 .12em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-row{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:36px;align-items:end}
+.hero p{font-size:1.2rem;max-width:34ch;margin:0 0 20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:999px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.status{border:2px solid var(--ink);border-radius:18px;padding:18px 20px;background:var(--card)}
+.status b{display:flex;align-items:center;gap:10px;font:800 1.5rem/1.1 var(--display)}
+.dot{width:12px;height:12px;border-radius:50%;background:#999;flex:none}
+.status.open .dot{background:#1fa764;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(31,167,100,.2)}}
+.status small{display:block;color:var(--muted);margin-top:6px;font-size:.95rem}
+.marquee{border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--sun);color:#14201c}
+.marquee div{display:inline-block;padding:10px 0;font:800 1.05rem var(--display);letter-spacing:.04em;text-transform:uppercase;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (max-width:720px){.hero-row{grid-template-columns:1fr}}
+</style>
+<main id="top">
+<section class="hero wrap">
+  <h1>Nice<br><em>coffee.</em></h1>
+  <div class="hero-row">
+    <div>
+      <p>Small-batch espresso, filter by the pot and bakes out of the oven before 9. Pull up a stool, no rush.</p>
+      <div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="#visit">Find us</a></div>
+    </div>
+    <div class="status" id="status" aria-live="polite"><b><span class="dot"></span><span id="st-title">Checking hours</span></b><small id="st-sub">&nbsp;</small></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Flat white &nbsp;•&nbsp; Kaya toast &nbsp;•&nbsp; Cold brew on tap &nbsp;•&nbsp; Pandan loaf &nbsp;•&nbsp; Oat milk, no extra charge &nbsp;•&nbsp; Bring your own cup, save 50c &nbsp;•&nbsp; Flat white &nbsp;•&nbsp; Kaya toast &nbsp;•&nbsp; Cold brew on tap &nbsp;•&nbsp; Pandan loaf &nbsp;•&nbsp; Oat milk, no extra charge &nbsp;•&nbsp; Bring your own cup, save 50c &nbsp;•&nbsp;</div></div>
+
+<style>
+.sec{padding:72px 0}
+.sec h2{font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:.95;letter-spacing:-.035em}
+.sec .lede{color:var(--muted);max-width:52ch;margin:14px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.tab{font:600 15px var(--body);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.receipt{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:26px clamp(18px,4vw,40px);max-width:760px;position:relative;font-variant-numeric:tabular-nums}
+.receipt::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-12px;height:12px;background:linear-gradient(135deg,var(--card) 50%,transparent 50%) 0 0/16px 12px,linear-gradient(225deg,var(--card) 50%,transparent 50%) 0 0/16px 12px;filter:drop-shadow(0 2px 0 var(--ink))}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border:0}
+.item h3{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+.item .p{font:600 1.1rem var(--body)}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;background:var(--sun);color:#14201c;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.note{margin-top:30px;color:var(--muted);font-size:.9rem}
+</style>
+<section class="sec wrap" id="menu">
+  <h2>The menu</h2>
+  <p class="lede">Everything is made in the shop. Oat or soy milk costs the same as dairy.</p>
+  <div class="tabs" role="tablist" aria-label="Menu sections">
+    <button class="tab" role="tab" id="tab-coffee" aria-selected="true" aria-controls="panel" data-k="coffee">Coffee</button>
+    <button class="tab" role="tab" id="tab-other" aria-selected="false" aria-controls="panel" data-k="other">Not coffee</button>
+    <button class="tab" role="tab" id="tab-bakes" aria-selected="false" aria-controls="panel" data-k="bakes">Bakes and toast</button>
+  </div>
+  <div class="receipt" id="panel" role="tabpanel" aria-labelledby="tab-coffee"></div>
+  <p class="note">Sample menu and prices in S$. Swap in your own items before launch.</p>
+</section>
+
+<style>
+.story{background:var(--accent);color:var(--on-accent)}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.story h2{max-width:11ch}
+.story p{margin:0 0 16px;font-size:1.1rem;max-width:46ch}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:24px;margin-top:28px;justify-content:start}
+.facts div b{display:block;font:800 2.4rem/1 var(--display);letter-spacing:-.03em}
+.facts div span{font-size:.85rem;opacity:.85}
+@media (max-width:720px){.story .grid{grid-template-columns:1fr}}
+</style>
+<section class="story" id="story">
+  <div class="wrap sec grid">
+    <h2>Two stools became twenty-two.</h2>
+    <div>
+      <p>We started with a secondhand espresso machine and a counter barely wide enough for two stools. Neighbours kept stopping by, so the stools multiplied.</p>
+      <p>Today we roast with a small partner roaster, bake every morning and still remember most regular orders.</p>
+      <div class="facts"><div><b>22</b><span>seats, give or take</span></div><div><b>6am</b><span>first bake out</span></div><div><b>3</b><span>beans on rotation</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:24px}
+.card h3{font-size:1.3rem;font-weight:800;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:8px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:600;color:var(--accent)}
+.card p{margin:0 0 10px}
+@media (max-width:720px){.visit .cols{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap visit" id="visit">
+  <h2>Come by</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Opening hours</h3>
+      <table class="hours" id="hours"></table>
+    </div>
+    <div class="card">
+      <h3>Find us</h3>
+      <p>12 Sample Lane, Singapore 000000</p>
+      <p>Two minutes' walk from the nearest MRT exit. Bikes welcome on the rack outside.</p>
+      <p>Phone: +65 0000 0000<br>Email: hello@example.com</p>
+      <p class="note">Placeholder address and contact details. Replace with the real ones.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:2px solid var(--ink);padding:26px 0;color:var(--muted);font-size:.9rem}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer class="foot"><div class="wrap"><span>Kettle&amp;Crumb, a sample cafe</span><span>Open daily except Monday</span></div></footer>
+
+<script>
+var MENU={
+ coffee:[["Espresso","Double shot of the house blend.","3.50"],["Flat white","Silky and strong, 160 ml.","5.50","House favourite"],["Latte","Longer, milkier, easy to sip.","5.80"],["Kopi gao","Thick local-style brew with condensed milk.","4.50"],["Cold brew","Steeped 18 hours, served over ice.","6.00"],["Pour-over","Rotating single origin, ask at the counter.","7.50"]],
+ other:[["Pandan latte","Pandan syrup, steamed milk, no coffee.","6.00"],["Hojicha latte","Roasted green tea, lightly sweet.","6.20"],["Yuzu soda","Sparkling, sharp and cold.","5.50"],["Hot chocolate","Dark, not too sweet.","5.80"]],
+ bakes:[["Kaya toast set","Charcoal-grilled toast, kaya, butter, two soft eggs.","7.50","Morning only"],["Butter croissant","Baked at 6am, gone by noon most days.","4.50"],["Pandan loaf","Slice, toasted, with salted butter.","4.00"],["Miso cheese toastie","Sourdough, sharp cheddar, white miso.","9.50"]]
+};
+var panel=document.getElementById("panel");
+function show(k){
+  panel.innerHTML=MENU[k].map(function(i){return '<div class="item"><h3>'+i[0]+(i[3]?'<span class="tag">'+i[3]+'</span>':'')+'</h3><span class="p">'+i[2]+'</span><p>'+i[1]+'</p></div>'}).join("");
+  panel.setAttribute("aria-labelledby","tab-"+k);
+  document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k===k)});
+}
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.k)})});
+show("coffee");
+
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var HRS={0:[8,18],1:null,2:[7.5,17],3:[7.5,17],4:[7.5,17],5:[7.5,18],6:[8,18]};
+function fmt(h){var m=Math.round((h%1)*60),H=Math.floor(h),a=H>=12?"pm":"am";H=H%12||12;return H+(m?":"+String(m).padStart(2,"0"):"")+a}
+function sgNow(){
+  var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Singapore",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+  return {d:d,t:(+o.hour%24)+(+o.minute)/60};
+}
+var n=sgNow();
+document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(function(d){
+  var h=HRS[d];return '<tr'+(d===n.d?' class="today"':'')+'><td>'+DAYS[d]+'</td><td>'+(h?fmt(h[0])+' to '+fmt(h[1]):'Closed')+'</td></tr>'}).join("");
+(function(){
+  var el=document.getElementById("status"),h=HRS[n.d],T=document.getElementById("st-title"),S=document.getElementById("st-sub");
+  if(h&&n.t>=h[0]&&n.t<h[1]){el.classList.add("open");T.textContent="Open now";S.textContent="Until "+fmt(h[1])+" today (Singapore time)"}
+  else{
+    T.textContent="Closed right now";
+    for(var i=0;i<8;i++){var d=(n.d+i)%7,x=HRS[d];if(x&&(i>0||n.t<x[0])){S.textContent="Next open "+(i===0?"today":i===1?"tomorrow":DAYS[d])+" at "+fmt(x[0]);break}}
+  }
+})();
+</script>
+</body>
+</html>
